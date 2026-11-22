@@ -1,4 +1,4 @@
 function App() {
-  return <h1>This is a React App</h1>;
+  return <main></main>;
 }
 export default App;
