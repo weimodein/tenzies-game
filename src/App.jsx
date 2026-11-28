@@ -1,33 +1,25 @@
 import Dice from "./components/Dice";
+import { useState } from "react";
 
 function App() {
   function generateAllNewDice() {
     const newDice = [];
-
     for (let i = 0; i < 10; i++) {
       const randNum = Math.floor(Math.random() * 6 + 1);
       newDice.push(randNum);
     }
-
     return newDice;
   }
 
-  console.log(generateAllNewDice());
+  const [dice, setDice] = useState(generateAllNewDice);
+
+  const diceEl = dice.map((die) => {
+    return <Dice value={die} />;
+  });
 
   return (
     <main>
-      <div className="dice-container">
-        <Dice value={1} />
-        <Dice value={2} />
-        <Dice value={3} />
-        <Dice value={6} />
-        <Dice value={6} />
-        <Dice value={1} />
-        <Dice value={4} />
-        <Dice value={5} />
-        <Dice value={5} />
-        <Dice value={1} />
-      </div>
+      <div className="dice-container">{diceEl}</div>
     </main>
   );
 }
