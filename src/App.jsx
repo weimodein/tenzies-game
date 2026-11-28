@@ -12,7 +12,7 @@ function App() {
     return newDice;
   }
 
-  function setNewDice() {
+  function rollDice() {
     setDice(generateAllNewDice());
   }
 
@@ -23,7 +23,7 @@ function App() {
   return (
     <main>
       <div className="dice-container">{diceEl}</div>
-      <button id="roll-btn" onClick={setNewDice}>
+      <button className="roll-dice" onClick={rollDice}>
         Roll
       </button>
     </main>
