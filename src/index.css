@@ -3,6 +3,7 @@
 }
 
 body {
+  font-family: Karla, sans-serif;
   margin: 0;
   background-color: #0b2434;
   padding: 20px;
@@ -44,7 +45,7 @@ main {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-family: Karla, sans-serif;
+  font-family: inherit;
   font-size: 36px;
   font-weight: 700;
   border-radius: 12px;
