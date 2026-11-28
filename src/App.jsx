@@ -17,9 +17,7 @@ function App() {
   function rollDice() {
     setDice((prevDice) =>
       prevDice.map((die) =>
-        die.isHeld === false
-          ? { ...die, value: Math.floor(Math.random() * 6 + 1) }
-          : die,
+        die.isHeld ? die : { ...die, value: Math.floor(Math.random() * 6 + 1) },
       ),
     );
   }
