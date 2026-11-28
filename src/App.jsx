@@ -19,7 +19,11 @@ function App() {
   }
 
   function hold(id) {
-    console.log(id);
+    setDice((prevDice) =>
+      prevDice.map((die) =>
+        die.id === id ? { ...die, isHeld: !die.isHeld } : die,
+      ),
+    );
   }
 
   const diceEl = dice.map((die) => {
