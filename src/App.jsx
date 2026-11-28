@@ -1,5 +1,6 @@
 import Dice from "./components/Dice";
 import { useState } from "react";
+import { nanoid } from "nanoid";
 
 function App() {
   const [dice, setDice] = useState(generateAllNewDice);
@@ -8,7 +9,7 @@ function App() {
     const newDice = [];
     for (let i = 0; i < 10; i++) {
       const randNum = Math.floor(Math.random() * 6 + 1);
-      newDice.push({ id: i, value: randNum, isHeld: false });
+      newDice.push({ id: nanoid(), value: randNum, isHeld: false });
     }
     return newDice;
   }
