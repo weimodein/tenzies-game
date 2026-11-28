@@ -4,6 +4,14 @@ import { nanoid } from "nanoid";
 
 function App() {
   const [dice, setDice] = useState(generateAllNewDice);
+  let gameWon = false;
+
+  if (
+    dice.every((die) => die.isHeld) &&
+    dice.every((die) => die.value === dice[0].value)
+  ) {
+    gameWon = true;
+  }
 
   function generateAllNewDice() {
     const newDice = [];
@@ -51,7 +59,7 @@ function App() {
       </p>
       <div className="dice-container">{diceEl}</div>
       <button className="roll-dice" onClick={rollDice}>
-        Roll
+        {gameWon ? "New Game" : "Roll"}
       </button>
     </main>
   );
