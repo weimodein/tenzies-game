@@ -3,11 +3,12 @@ import { useState } from "react";
 
 function App() {
   const [dice, setDice] = useState(generateAllNewDice);
+
   function generateAllNewDice() {
     const newDice = [];
     for (let i = 0; i < 10; i++) {
       const randNum = Math.floor(Math.random() * 6 + 1);
-      newDice.push(randNum);
+      newDice.push({ id: i, value: randNum, isHeld: false });
     }
     return newDice;
   }
@@ -17,7 +18,7 @@ function App() {
   }
 
   const diceEl = dice.map((die) => {
-    return <Dice value={die} />;
+    return <Dice key={die.id} value={die.value} isHeld={die.isHeld} />;
   });
 
   return (
