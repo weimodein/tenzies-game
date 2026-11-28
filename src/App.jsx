@@ -18,8 +18,20 @@ function App() {
     setDice(generateAllNewDice());
   }
 
+  function hold(id) {
+    console.log(id);
+  }
+
   const diceEl = dice.map((die) => {
-    return <Dice key={die.id} value={die.value} isHeld={die.isHeld} />;
+    return (
+      <Dice
+        key={die.id}
+        value={die.value}
+        isHeld={die.isHeld}
+        hold={hold}
+        id={die.id}
+      />
+    );
   });
 
   return (

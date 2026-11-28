@@ -4,7 +4,11 @@ function Dice(props) {
   };
 
   return (
-    <button className="dice-btn" style={styles}>
+    <button
+      className="dice-btn"
+      style={styles}
+      onClick={() => props.hold(props.id)}
+    >
       {props.value}
     </button>
   );
