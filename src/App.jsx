@@ -6,7 +6,7 @@ import { useWindowSize } from "react-use";
 
 function App() {
   const { width, height } = useWindowSize();
-  const [dice, setDice] = useState(generateAllNewDice);
+  const [dice, setDice] = useState(() => generateAllNewDice());
 
   const gameWon =
     dice.every((die) => die.isHeld) &&
