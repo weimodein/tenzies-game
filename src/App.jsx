@@ -13,7 +13,7 @@ function App() {
   }
 
   function setNewDice() {
-    setDice((prevDice) => generateAllNewDice());
+    setDice(generateAllNewDice());
   }
 
   const diceEl = dice.map((die) => {
