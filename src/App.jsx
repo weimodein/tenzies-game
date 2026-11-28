@@ -4,14 +4,10 @@ import { nanoid } from "nanoid";
 
 function App() {
   const [dice, setDice] = useState(generateAllNewDice);
-  let gameWon = false;
 
-  if (
+  const gameWon =
     dice.every((die) => die.isHeld) &&
-    dice.every((die) => die.value === dice[0].value)
-  ) {
-    gameWon = true;
-  }
+    dice.every((die) => die.value === dice[0].value);
 
   function generateAllNewDice() {
     const newDice = [];
