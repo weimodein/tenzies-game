@@ -2,8 +2,10 @@ import Dice from "./components/Dice";
 import { useState } from "react";
 import { nanoid } from "nanoid";
 import Confetti from "react-confetti";
+import { useWindowSize } from "react-use";
 
 function App() {
+  const { width, height } = useWindowSize();
   const [dice, setDice] = useState(generateAllNewDice);
 
   const gameWon =
@@ -49,7 +51,7 @@ function App() {
 
   return (
     <main>
-      {gameWon && <Confetti />}
+      {gameWon && <Confetti width={width} height={height} />}
       <h1 className="title">Tenzies</h1>
       <p className="instructions">
         Roll until all dice are the same. Click each die to freeze it at its
