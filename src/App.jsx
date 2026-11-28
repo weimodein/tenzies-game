@@ -15,7 +15,13 @@ function App() {
   }
 
   function rollDice() {
-    setDice(generateAllNewDice());
+    setDice((prevDice) =>
+      prevDice.map((die) =>
+        die.isHeld === false
+          ? { ...die, value: Math.floor(Math.random() * 6 + 1) }
+          : die,
+      ),
+    );
   }
 
   function hold(id) {
