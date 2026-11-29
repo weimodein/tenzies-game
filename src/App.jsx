@@ -21,6 +21,10 @@ function App() {
     return newDice;
   }
 
+  function newGame() {
+    setDice(generateAllNewDice);
+  }
+
   function rollDice() {
     setDice((prevDice) =>
       prevDice.map((die) =>
@@ -58,7 +62,7 @@ function App() {
         current value between rolls.
       </p>
       <div className="dice-container">{diceEl}</div>
-      <button className="roll-dice" onClick={rollDice}>
+      <button className="roll-dice" onClick={gameWon ? newGame : rollDice}>
         {gameWon ? "New Game" : "Roll"}
       </button>
     </main>
