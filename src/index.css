@@ -78,6 +78,11 @@ button.roll-dice {
   font-size: 1.2rem;
 }
 
+button.roll-dice:focus {
+  outline: 3px solid #5035ff;
+  outline-offset: 5px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

@@ -1,5 +1,5 @@
 import Dice from "./components/Dice";
-import { useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { nanoid } from "nanoid";
 import Confetti from "react-confetti";
 import { useWindowSize } from "react-use";
@@ -7,10 +7,16 @@ import { useWindowSize } from "react-use";
 function App() {
   const { width, height } = useWindowSize();
   const [dice, setDice] = useState(() => generateAllNewDice());
-
   const gameWon =
     dice.every((die) => die.isHeld) &&
     dice.every((die) => die.value === dice[0].value);
+  const newGameRef = useRef(null);
+
+  useEffect(() => {
+    if (gameWon) {
+      newGameRef.current.focus();
+    }
+  }, [gameWon]);
 
   function generateAllNewDice() {
     const newDice = [];
@@ -67,7 +73,11 @@ function App() {
         current value between rolls.
       </p>
       <div className="dice-container">{diceEl}</div>
-      <button className="roll-dice" onClick={gameWon ? newGame : rollDice}>
+      <button
+        className="roll-dice"
+        onClick={gameWon ? newGame : rollDice}
+        ref={newGameRef}
+      >
         {gameWon ? "New Game" : "Roll"}
       </button>
     </main>
